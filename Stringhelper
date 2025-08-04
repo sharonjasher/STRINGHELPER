@@ -1,0 +1,25 @@
+import streamlit as st
+
+# --- Function Definitions ---
+def capitalize_string(text):
+    return text.capitalize()
+
+def reverse_string(text):
+    return text[::-1]
+
+def count_characters(text):
+    return len(text)
+
+# --- Streamlit UI ---
+st.set_page_config(page_title="String Helper", page_icon="🔤")
+
+st.title("🔤 String Helper Functions")
+st.write("Enter a string to **capitalize**, **reverse**, and **count characters**.")
+
+input_text = st.text_input("Enter your text")
+
+if input_text:
+    st.markdown("### 🔧 Processed Results")
+    st.write("🔠 Capitalized:", capitalize_string(input_text))
+    st.write("🔁 Reversed:", reverse_string(input_text))
+    st.write("🔢 Character Count:", count_characters(input_text))
